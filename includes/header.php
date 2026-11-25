@@ -33,6 +33,11 @@ $flash = flash();
         </nav>
 
         <div class="header-actions">
+            <?php if (is_admin()): ?>
+                <a href="<?= $base ?>admin/index.php" class="btn btn-small btn-ghost account-link">Panel</a>
+            <?php else: ?>
+                <a href="<?= $base ?>admin/login.php" class="btn btn-small btn-ghost account-link">Giriş</a>
+            <?php endif; ?>
             <a href="<?= $base ?>favorites.php" class="btn btn-small fav-link" aria-label="Favoriler">
                 <span aria-hidden="true">♥</span><span class="fav-link-text">Favoriler</span>
                 <span class="fav-count" id="fav-count">0</span>
