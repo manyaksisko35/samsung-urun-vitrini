@@ -114,6 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $base = '../';
+$activeNav = 'admin';
 $pageTitle = $isEdit ? 'Ürünü düzenle' : 'Yeni ürün';
 $adminPage = $isEdit ? '' : 'form';
 require __DIR__ . '/../includes/header.php';
@@ -125,7 +126,7 @@ function field_error(array $errors, string $key): string
 ?>
 
 <div class="admin-wrap">
-    <h1><?= $isEdit ? 'Ürünü düzenle' : 'Yeni ürün ekle' ?></h1>
+    <h1 class="title title-page"><?= $isEdit ? 'Ürünü düzenle' : 'Yeni ürün ekle' ?></h1>
     <?php require __DIR__ . '/_nav.php'; ?>
 
     <?php if (isset($errors['general'])): ?><div class="alert alert-error"><?= e($errors['general']) ?></div><?php endif; ?>

@@ -85,11 +85,11 @@ require __DIR__ . '/includes/header.php';
     <span><?= e($product['name']) ?></span>
 </nav>
 
-<article class="detail">
-    <div class="detail-img"><?= product_visual($product) ?></div>
+<article class="detail sg-ambient bleed amb-<?= e(ambient_for($product['category'])) ?>">
+    <div class="detail-img card-img cat-<?= e($product['category']) ?>"><?= product_visual($product) ?></div>
     <div class="detail-info">
-        <span class="badge"><?= e(category_name($product['category'])) ?></span>
-        <h1><?= e($product['name']) ?></h1>
+        <p class="eyebrow"><?= e(category_name($product['category'])) ?></p>
+        <h1 class="title title-product"><?= e($product['name']) ?></h1>
         <div class="rating">
             <?php if ($summary): ?>
                 <span class="stars"><?= stars($summary['avg']) ?></span>
@@ -100,7 +100,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="price price-lg"><?= format_price((float)$product['price']) ?></div>
         <p class="lead"><?= e($product['short_description'] ?? '') ?></p>
-        <button type="button" class="btn fav-toggle" data-fav="<?= (int)$product['id'] ?>" data-fav-label="1">♥ Favorilere ekle</button>
+        <button type="button" class="btn btn-ghost fav-toggle" data-fav="<?= (int)$product['id'] ?>" data-fav-label="1">♥ Favorilere ekle</button>
 
         <?php if (!empty($product['description'])): ?>
             <div class="description"><?= nl2br(e($product['description'])) ?></div>
@@ -110,7 +110,8 @@ require __DIR__ . '/includes/header.php';
 
 <?php if (!empty($product['specs'])): ?>
 <section class="panel">
-    <h2>Teknik özellikler</h2>
+    <p class="eyebrow">Özellikler</p>
+    <h2 class="title">Teknik <strong>özellikler</strong></h2>
     <table class="specs">
         <?php foreach ($product['specs'] as $k => $v): ?>
             <tr><th><?= e($k) ?></th><td><?= e($v) ?></td></tr>
@@ -120,13 +121,14 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <section class="panel" id="yorumlar">
-    <h2>Yorumlar (<?= count($comments) ?>)</h2>
+    <p class="eyebrow">Yorumlar · <?= count($comments) ?></p>
+    <h2 class="title">Kullanıcılar <strong>ne diyor?</strong></h2>
 
     <?php if (!$comments): ?>
         <p class="muted">Bu ürün için henüz yorum yok. İlk yorumu sen yaz!</p>
     <?php endif; ?>
     <?php foreach ($comments as $c): ?>
-        <div class="comment">
+        <div class="comment sg-card">
             <div class="comment-head">
                 <strong><?= e($c['name']) ?></strong>
                 <span class="stars"><?= stars((float)$c['rating']) ?></span>
@@ -136,7 +138,7 @@ require __DIR__ . '/includes/header.php';
         </div>
     <?php endforeach; ?>
 
-    <h3>Yorum yaz</h3>
+    <h3 class="form-title">Yorum yaz</h3>
     <form method="post" class="comment-form" novalidate>
         <?= csrf_field() ?>
         <div class="hp"><label>Web sitesi <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -162,8 +164,9 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <?php if ($related): ?>
-<section>
-    <h2>Benzer ürünler</h2>
+<section class="related">
+    <p class="eyebrow">Keşfetmeye devam et</p>
+    <h2 class="title">Benzer <strong>ürünler</strong></h2>
     <div class="grid">
         <?php foreach ($related as $p): ?>
             <?= render_card($p) ?>

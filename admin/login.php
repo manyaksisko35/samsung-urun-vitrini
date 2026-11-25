@@ -40,7 +40,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="login-box admin-form">
-    <h1>Yönetici girişi</h1>
+    <h1 class="title title-page">Yönetici girişi</h1>
     <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
     <form method="post">
         <?= csrf_field() ?>

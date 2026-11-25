@@ -19,9 +19,25 @@ $activeNav = $filters['category'] ? 'cat-' . $filters['category'] : 'products';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<section class="hero">
-    <h1>Samsung ürünlerini keşfet</h1>
-    <p>Telefon, tablet, akıllı saat, kulaklık ve televizyonları tek yerde karşılaştır.</p>
+<?php if (!$filters['category'] && !$filters['q']): ?>
+<section class="hero sg-ambient bleed amb-cyan">
+    <div class="hero-glow" aria-hidden="true">
+        <div class="hero-glow__halo"></div>
+        <div class="hero-glow__ring"></div>
+    </div>
+    <p class="eyebrow hero-in">Galaxy ekosistemi</p>
+    <h1 class="title title-hero hero-in hero-in--2">Galaxy <strong>Vitrin</strong></h1>
+    <p class="hero-lead hero-in hero-in--3">Tüm Samsung ürünleri, <span class="ai-text">tek bir yerde.</span></p>
+    <div class="hero-actions hero-in hero-in--4">
+        <a href="#urunler" class="btn">Ürünleri keşfet</a>
+        <a href="favorites.php" class="btn btn-ghost">Favorilerim</a>
+    </div>
+</section>
+<?php endif; ?>
+
+<section class="section-head" id="urunler">
+    <p class="eyebrow"><?= $filters['category'] ? 'Kategori' : 'Ürünler' ?></p>
+    <h2 class="title"><?php if ($filters['category']): ?><strong><?= e(category_name($filters['category'])) ?></strong><?php elseif ($filters['q']): ?>“<?= e($filters['q']) ?>” <strong>sonuçları</strong><?php else: ?>Hepsini <strong>keşfet.</strong><?php endif; ?></h2>
 </section>
 
 <div id="last-filter" class="last-filter" hidden>
@@ -31,9 +47,9 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <div class="layout">
-    <aside class="filters">
+    <aside class="filters sg-card">
         <form method="get" action="index.php" id="filter-form">
-            <h2>Filtrele</h2>
+            <p class="eyebrow">Filtrele</p>
 
             <label for="q">Ara</label>
             <input type="search" id="q" name="q" value="<?= e($filters['q']) ?>" placeholder="ör. Galaxy S, 5G, OLED">

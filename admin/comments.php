@@ -38,13 +38,14 @@ if ($statusFilter !== 'all') {
 usort($comments, fn($a, $b) => strcmp($b['created_at'], $a['created_at']));
 
 $base = '../';
+$activeNav = 'admin';
 $pageTitle = 'Yorum denetimi';
 $adminPage = 'comments';
 require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="admin-wrap">
-    <h1>Yorum denetimi</h1>
+    <h1 class="title title-page">Yorum denetimi</h1>
     <?php require __DIR__ . '/_nav.php'; ?>
 
     <p class="actions">

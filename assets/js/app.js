@@ -153,6 +153,54 @@
         if (msg && !confirm(msg)) ev.preventDefault();
     });
 
+    // ---------------- Tema: mobil menü, kaydırma çubuğu, başlık açılışı ----------------
+    function initMenu() {
+        var btn = document.getElementById('menu-toggle');
+        var nav = document.getElementById('main-nav');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', function () {
+            var open = !nav.classList.contains('open');
+            nav.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    }
+
+    function initScrollProgress() {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        var raf = 0;
+        function update() {
+            raf = 0;
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.setProperty('--p', max > 0 ? String(Math.min(1, window.scrollY / max)) : '0');
+        }
+        function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+    }
+
+    function initReveal() {
+        if (!('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var titles = document.querySelectorAll('h2.title');
+        if (!titles.length) return;
+        document.documentElement.classList.add('reveal-ready');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) {
+                    en.target.setAttribute('data-in', '1');
+                    io.unobserve(en.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        titles.forEach(function (t) { io.observe(t); });
+    }
+
+    initMenu();
+    initScrollProgress();
+    initReveal();
+
     // Geri tuşuyla dönüldüğünde (bfcache) devre dışı kalan alanları aç, favorileri tazele.
     window.addEventListener('pageshow', function () {
         document.querySelectorAll('#filter-form [disabled]').forEach(function (el) { el.disabled = false; });

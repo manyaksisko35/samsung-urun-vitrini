@@ -1,10 +1,13 @@
 </main>
 <footer class="site-footer">
-    <div class="container">
-        <p>&copy; <?= date('Y') ?> <?= e(SITE_NAME) ?> — Bu site bir eğitim projesidir, Samsung ile resmi bir bağlantısı yoktur.</p>
-        <?php if (!is_admin()): ?>
-            <p><a href="<?= $base ?>admin/login.php">Yönetici girişi</a></p>
-        <?php endif; ?>
+    <div class="container footer-inner">
+        <span class="footer-logo">SAMSUNG</span>
+        <span class="footer-note">
+            Eğitim amaçlı konsept proje. Samsung ile resmi bir bağlantısı yoktur. Fiyatlar örnektir.
+            <?php if (!is_admin()): ?>
+                <br><a href="<?= $base ?>admin/login.php">Yönetici girişi</a>
+            <?php endif; ?>
+        </span>
     </div>
 </footer>
 <script src="<?= $base ?>assets/js/app.js"></script>

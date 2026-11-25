@@ -16,13 +16,14 @@ foreach ($comments as $c) {
 }
 
 $base = '../';
+$activeNav = 'admin';
 $pageTitle = 'Yönetim paneli';
 $adminPage = 'products';
 require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="admin-wrap">
-    <h1>Yönetim paneli</h1>
+    <h1 class="title title-page">Yönetim paneli</h1>
     <?php require __DIR__ . '/_nav.php'; ?>
 
     <div class="stats">

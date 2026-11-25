@@ -11,8 +11,11 @@ $activeNav = 'favorites';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<h1>Favorilerim</h1>
-<p class="muted">Favorilerin bu tarayıcıda saklanır.</p>
+<section class="section-head">
+    <p class="eyebrow">Favoriler</p>
+    <h1 class="title">Senin <span class="ai-text">seçimlerin.</span></h1>
+    <p class="muted">Favorilerin bu tarayıcıda saklanır.</p>
+</section>
 
 <div id="fav-empty" class="empty" hidden>
     <p>Henüz favori ürünün yok.</p>

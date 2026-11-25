@@ -308,6 +308,18 @@ function category_icon(string $category): string
     return '<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $inner . '</svg>';
 }
 
+/** Kategoriye göre ortam ışığı rengi (S26 Ultra temasındaki amb-* sınıfları). */
+function ambient_for(string $category): string
+{
+    return [
+        'telefon'  => 'cyan',
+        'tablet'   => 'teal',
+        'saat'     => 'sunset',
+        'kulaklik' => 'violet',
+        'tv'       => 'indigo',
+    ][$category] ?? 'silver';
+}
+
 function product_visual(array $p, string $base = ''): string
 {
     $url = product_image_url($p, $base);
@@ -326,10 +338,10 @@ function render_card(array $p, string $base = ''): string
         : '<small class="muted">Henüz yorum yok</small>';
 
     return '
-    <article class="card">
+    <article class="card sg-card">
         <button class="fav-btn" type="button" data-fav="' . (int)$p['id'] . '" aria-label="Favorilere ekle" title="Favorilere ekle">♥</button>
         <a href="' . $base . 'product.php?id=' . (int)$p['id'] . '" class="card-link">
-            <div class="card-img">' . product_visual($p, $base) . '</div>
+            <div class="card-img cat-' . e($p['category']) . '">' . product_visual($p, $base) . '</div>
             <div class="card-body">
                 <span class="badge">' . e(category_name($p['category'])) . '</span>
                 <h3>' . e($p['name']) . '</h3>
