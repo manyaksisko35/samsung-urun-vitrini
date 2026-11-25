@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "product_id": 1,
+        "name": "Ayşe K.",
+        "rating": 5,
+        "text": "Kamerası gerçekten çok iyi, gece çekimleri harika.",
+        "status": "approved",
+        "created_at": "2026-11-15T00:00:00+00:00"
+    },
+    {
+        "id": 2,
+        "product_id": 1,
+        "name": "Mehmet T.",
+        "rating": 4,
+        "text": "Performans mükemmel ama biraz ağır.",
+        "status": "approved",
+        "created_at": "2026-11-16T00:00:00+00:00"
+    },
+    {
+        "id": 3,
+        "product_id": 4,
+        "name": "Can Y.",
+        "rating": 5,
+        "text": "Fiyatına göre çok başarılı, pil iki gün gidiyor.",
+        "status": "approved",
+        "created_at": "2026-11-17T00:00:00+00:00"
+    },
+    {
+        "id": 4,
+        "product_id": 7,
+        "name": "Zeynep A.",
+        "rating": 4,
+        "text": "Uyku takibi çok detaylı, kayışı rahat.",
+        "status": "approved",
+        "created_at": "2026-11-18T00:00:00+00:00"
+    },
+    {
+        "id": 5,
+        "product_id": 9,
+        "name": "Burak D.",
+        "rating": 5,
+        "text": "Gürültü engelleme metroda bile işe yarıyor.",
+        "status": "approved",
+        "created_at": "2026-11-19T00:00:00+00:00"
+    },
+    {
+        "id": 6,
+        "product_id": 12,
+        "name": "Elif S.",
+        "rating": 3,
+        "text": "Görüntü iyi ama sesi biraz zayıf.",
+        "status": "pending",
+        "created_at": "2026-11-20T00:00:00+00:00"
+    }
+]

@@ -1,0 +1,226 @@
+[
+    {
+        "id": 1,
+        "name": "Galaxy S25 Ultra",
+        "category": "telefon",
+        "price": 74999,
+        "short_description": "200 MP kamera, S Pen ve Snapdragon 8 Elite ile amiral gemisi.",
+        "description": "Titanyum çerçeve, Galaxy AI özellikleri ve 7 yıl yazılım güncellemesi sunar.",
+        "image": "",
+        "specs": {
+            "Ekran": "6,9 inç Dynamic AMOLED 2X, 120 Hz",
+            "İşlemci": "Snapdragon 8 Elite for Galaxy",
+            "RAM": "12 GB",
+            "Depolama": "256 GB / 512 GB / 1 TB",
+            "Arka kamera": "200 MP + 50 MP + 50 MP + 10 MP",
+            "Batarya": "5000 mAh, 45 W hızlı şarj",
+            "Ağırlık": "218 g"
+        },
+        "created_at": "2026-11-01T00:00:00+00:00",
+        "updated_at": "2026-11-01T00:00:00+00:00"
+    },
+    {
+        "id": 2,
+        "name": "Galaxy S25",
+        "category": "telefon",
+        "price": 49999,
+        "short_description": "Kompakt boyutta amiral gemisi performansı.",
+        "description": "Tek elle rahat kullanım için 6,2 inç ekran ve güçlü işlemci.",
+        "image": "",
+        "specs": {
+            "Ekran": "6,2 inç Dynamic AMOLED 2X, 120 Hz",
+            "İşlemci": "Snapdragon 8 Elite for Galaxy",
+            "RAM": "12 GB",
+            "Depolama": "128 GB / 256 GB",
+            "Arka kamera": "50 MP + 12 MP + 10 MP",
+            "Batarya": "4000 mAh",
+            "Ağırlık": "162 g"
+        },
+        "created_at": "2026-11-02T00:00:00+00:00",
+        "updated_at": "2026-11-02T00:00:00+00:00"
+    },
+    {
+        "id": 3,
+        "name": "Galaxy Z Flip7",
+        "category": "telefon",
+        "price": 59999,
+        "short_description": "Cebe sığan katlanabilir tasarım, büyük kapak ekranı.",
+        "description": "FlexWindow ile telefonu açmadan bildirimleri ve kamerayı kullanın.",
+        "image": "",
+        "specs": {
+            "Ana ekran": "6,9 inç katlanabilir AMOLED",
+            "Kapak ekranı": "4,1 inç Super AMOLED",
+            "RAM": "12 GB",
+            "Depolama": "256 GB / 512 GB",
+            "Batarya": "4300 mAh"
+        },
+        "created_at": "2026-11-03T00:00:00+00:00",
+        "updated_at": "2026-11-03T00:00:00+00:00"
+    },
+    {
+        "id": 4,
+        "name": "Galaxy A56 5G",
+        "category": "telefon",
+        "price": 21999,
+        "short_description": "Uygun fiyatlı, uzun pil ömürlü 5G telefon.",
+        "description": "Günlük kullanım için dengeli performans ve IP67 suya dayanıklılık.",
+        "image": "",
+        "specs": {
+            "Ekran": "6,7 inç Super AMOLED, 120 Hz",
+            "İşlemci": "Exynos 1580",
+            "RAM": "8 GB",
+            "Depolama": "128 GB / 256 GB",
+            "Batarya": "5000 mAh",
+            "Dayanıklılık": "IP67"
+        },
+        "created_at": "2026-11-04T00:00:00+00:00",
+        "updated_at": "2026-11-04T00:00:00+00:00"
+    },
+    {
+        "id": 5,
+        "name": "Galaxy Tab S10 Ultra",
+        "category": "tablet",
+        "price": 62999,
+        "short_description": "14,6 inç dev ekran ve S Pen ile profesyonel tablet.",
+        "description": "Çizim, not alma ve çoklu görev için ideal.",
+        "image": "",
+        "specs": {
+            "Ekran": "14,6 inç Dynamic AMOLED 2X",
+            "İşlemci": "MediaTek Dimensity 9300+",
+            "RAM": "12 GB",
+            "Depolama": "256 GB / 512 GB",
+            "Batarya": "11200 mAh",
+            "Kalem": "S Pen dahil"
+        },
+        "created_at": "2026-11-05T00:00:00+00:00",
+        "updated_at": "2026-11-05T00:00:00+00:00"
+    },
+    {
+        "id": 6,
+        "name": "Galaxy Tab S10 FE",
+        "category": "tablet",
+        "price": 22999,
+        "short_description": "Öğrenciler için hafif ve S Pen destekli tablet.",
+        "description": "Ders notları ve eğlence için geniş ekran.",
+        "image": "",
+        "specs": {
+            "Ekran": "10,9 inç LCD, 90 Hz",
+            "İşlemci": "Exynos 1580",
+            "RAM": "8 GB",
+            "Depolama": "128 GB",
+            "Batarya": "8000 mAh",
+            "Dayanıklılık": "IP68"
+        },
+        "created_at": "2026-11-06T00:00:00+00:00",
+        "updated_at": "2026-11-06T00:00:00+00:00"
+    },
+    {
+        "id": 7,
+        "name": "Galaxy Watch8",
+        "category": "saat",
+        "price": 13999,
+        "short_description": "Sağlık takibi ve uyku analizi yapan akıllı saat.",
+        "description": "Antioksidan indeksi ve gelişmiş uyku koçu ile sağlığınızı takip edin.",
+        "image": "",
+        "specs": {
+            "Ekran": "1,47 inç Super AMOLED",
+            "Kasa": "44 mm alüminyum",
+            "Sensörler": "BioActive, kalp ritmi, EKG",
+            "Batarya": "435 mAh",
+            "Suya dayanıklılık": "5 ATM + IP68"
+        },
+        "created_at": "2026-11-07T00:00:00+00:00",
+        "updated_at": "2026-11-07T00:00:00+00:00"
+    },
+    {
+        "id": 8,
+        "name": "Galaxy Watch Ultra",
+        "category": "saat",
+        "price": 23999,
+        "short_description": "Zorlu koşullar için titanyum kasa ve uzun pil ömrü.",
+        "description": "Dağ, deniz ve koşu için tasarlandı.",
+        "image": "",
+        "specs": {
+            "Ekran": "1,5 inç Super AMOLED",
+            "Kasa": "47 mm titanyum",
+            "Batarya": "590 mAh, 100 saate kadar",
+            "Suya dayanıklılık": "10 ATM",
+            "GPS": "Çift frekanslı"
+        },
+        "created_at": "2026-11-08T00:00:00+00:00",
+        "updated_at": "2026-11-08T00:00:00+00:00"
+    },
+    {
+        "id": 9,
+        "name": "Galaxy Buds3 Pro",
+        "category": "kulaklik",
+        "price": 9999,
+        "short_description": "Aktif gürültü engelleme ve Hi-Fi ses.",
+        "description": "Yapay zekâ destekli canlı çeviri ve akıllı ses kontrolü.",
+        "image": "",
+        "specs": {
+            "Sürücü": "2 yollu hoparlör",
+            "Gürültü engelleme": "Uyarlanabilir ANC",
+            "Pil (kulaklık)": "6 saat (ANC açık)",
+            "Şarj kutusu ile": "26 saat",
+            "Dayanıklılık": "IP57"
+        },
+        "created_at": "2026-11-09T00:00:00+00:00",
+        "updated_at": "2026-11-09T00:00:00+00:00"
+    },
+    {
+        "id": 10,
+        "name": "Galaxy Buds FE",
+        "category": "kulaklik",
+        "price": 3499,
+        "short_description": "Uygun fiyatlı, rahat ve ANC destekli kulaklık.",
+        "description": "Günlük kullanım için hafif tasarım.",
+        "image": "",
+        "specs": {
+            "Gürültü engelleme": "ANC",
+            "Pil (kulaklık)": "6 saat",
+            "Şarj kutusu ile": "21 saat",
+            "Bağlantı": "Bluetooth 5.2"
+        },
+        "created_at": "2026-11-10T00:00:00+00:00",
+        "updated_at": "2026-11-10T00:00:00+00:00"
+    },
+    {
+        "id": 11,
+        "name": "Neo QLED 8K QN900D 75\"",
+        "category": "tv",
+        "price": 249999,
+        "short_description": "8K çözünürlük ve yapay zekâ destekli görüntü işleme.",
+        "description": "NQ8 AI Gen3 işlemci ile her içeriği 8K kalitesine yükseltir.",
+        "image": "",
+        "specs": {
+            "Ekran boyutu": "75 inç",
+            "Çözünürlük": "7680 x 4320 (8K)",
+            "Panel": "Neo QLED, Mini LED",
+            "Yenileme hızı": "120 Hz",
+            "HDR": "HDR10+",
+            "İşletim sistemi": "Tizen"
+        },
+        "created_at": "2026-11-11T00:00:00+00:00",
+        "updated_at": "2026-11-11T00:00:00+00:00"
+    },
+    {
+        "id": 12,
+        "name": "Crystal UHD DU7000 55\"",
+        "category": "tv",
+        "price": 24999,
+        "short_description": "4K görüntü kalitesi, uygun fiyat.",
+        "description": "Akıllı TV özellikleri ve Crystal Processor 4K.",
+        "image": "",
+        "specs": {
+            "Ekran boyutu": "55 inç",
+            "Çözünürlük": "3840 x 2160 (4K)",
+            "Panel": "LED",
+            "Yenileme hızı": "60 Hz",
+            "HDR": "HDR10+",
+            "İşletim sistemi": "Tizen"
+        },
+        "created_at": "2026-11-12T00:00:00+00:00",
+        "updated_at": "2026-11-12T00:00:00+00:00"
+    }
+]

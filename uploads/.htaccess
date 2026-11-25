@@ -1,0 +1,5 @@
+# Yüklenen dosyalar asla PHP olarak çalıştırılmasın (Apache)
+<FilesMatch "\.(php|phtml|phar|php\d)$">
+    Require all denied
+</FilesMatch>
+php_flag engine off
