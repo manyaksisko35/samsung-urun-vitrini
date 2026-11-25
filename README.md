@@ -8,7 +8,7 @@ Ziyaretçiler ürünleri filtreler, favorilere ekler ve yorum yazar; yönetici p
 PHP 8.1 veya üzeri gerekir. Ek kütüphane yoktur.
 
 ```bash
-cd samsung-site
+cd samsung-urun-vitrini
 php -S localhost:8000 router.php
 ```
 
@@ -23,7 +23,7 @@ Kullanıcı adı **admin**, şifre **admin123**. Şifreyi değiştirmek için `i
 ## Klasör yapısı
 
 ```
-samsung-site/
+samsung-urun-vitrini/
 ├── index.php            Ürün listesi + kategori / fiyat / arama filtresi + sıralama
 ├── product.php          Ürün detayı, teknik özellikler, yorumlar, yorum formu
 ├── favorites.php        Favoriler (localStorage)
