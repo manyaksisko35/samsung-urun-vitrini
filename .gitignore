@@ -1,0 +1,7 @@
+# write_json() yarıda kalırsa oluşabilecek geçici dosyalar
+data/*.tmp
+# Editör / işletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

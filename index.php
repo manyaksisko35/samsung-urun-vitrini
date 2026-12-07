@@ -84,8 +84,12 @@ require __DIR__ . '/includes/header.php';
         <p class="result-count"><?= count($products) ?> ürün bulundu</p>
         <?php if (!$products): ?>
             <div class="empty">
-                <p>Bu filtrelere uygun ürün bulunamadı.</p>
-                <a href="index.php?reset=1" class="btn">Filtreleri temizle</a>
+                <?php if (!$all): ?>
+                    <p>Henüz ürün eklenmedi.</p>
+                <?php else: ?>
+                    <p>Uygun ürün bulunamadı. Filtreleri değiştirip tekrar deneyin.</p>
+                    <a href="index.php?reset=1" class="btn">Filtreleri temizle</a>
+                <?php endif; ?>
             </div>
         <?php else: ?>
             <div class="grid">

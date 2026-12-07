@@ -53,23 +53,54 @@ function flash(?string $message = null, string $type = 'success'): ?array
 }
 
 // ---------- JSON dosya işlemleri ----------
+/** Veri dosyası okunamadığında veya bozuk olduğunda fırlatılır. */
+class DataFileException extends RuntimeException
+{
+}
+
+/**
+ * Dosya hiç yoksa boş liste döner (ilk kurulum).
+ * Dosya okunamıyor veya JSON bozuksa hata fırlatır: böylece hiçbir kayıt
+ * işlemi mevcut veriyi boş listeyle ezemez.
+ */
 function read_json(string $file): array
 {
-    if (!is_file($file)) {
+    if (!file_exists($file)) {
         return [];
     }
-    $fp = fopen($file, 'r');
+    $fp = @fopen($file, 'r');
     if (!$fp) {
-        return [];
+        throw new DataFileException(basename($file) . ' dosyası okunamadı.');
     }
     flock($fp, LOCK_SH);
     $raw = stream_get_contents($fp);
     flock($fp, LOCK_UN);
     fclose($fp);
 
-    $data = json_decode((string)$raw, true);
-    return is_array($data) ? $data : [];
+    if ($raw === false) {
+        throw new DataFileException(basename($file) . ' dosyası okunamadı.');
+    }
+    if (trim($raw) === '') {
+        return [];
+    }
+    $data = json_decode($raw, true);
+    if (!is_array($data)) {
+        throw new DataFileException(basename($file) . ' dosyasındaki JSON bozuk: ' . json_last_error_msg());
+    }
+    return $data;
 }
+
+// Veri dosyası hatasında anlaşılır bir sayfa göster; hiçbir veri değiştirilmez.
+set_exception_handler(function (Throwable $ex): void {
+    http_response_code(500);
+    $msg = $ex instanceof DataFileException
+        ? $ex->getMessage() . ' Veriler korunması için hiçbir değişiklik kaydedilmedi. Dosyayı düzeltip sayfayı yenileyin.'
+        : 'Beklenmeyen bir hata oluştu.';
+    error_log((string)$ex);
+    echo '<!doctype html><html lang="tr"><meta charset="utf-8"><title>Hata</title>'
+        . '<body style="font-family:sans-serif;background:#030303;color:#eee;padding:40px">'
+        . '<h1>Veri hatası</h1><p>' . htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') . '</p></body></html>';
+});
 
 function write_json(string $file, array $data): bool
 {
@@ -85,13 +116,40 @@ function write_json(string $file, array $data): bool
     return rename($tmp, $file);
 }
 
-function next_id(array $items): int
+/**
+ * Yeni kayıt kimliği verir. Verilen en büyük kimlik data/ids.json içinde
+ * saklanır; böylece silinen bir kaydın kimliği başka kayda verilmez.
+ * $type: 'products' veya 'comments'
+ */
+function next_id(string $type, array $items): int
 {
     $max = 0;
     foreach ($items as $item) {
         $max = max($max, (int)($item['id'] ?? 0));
     }
-    return $max + 1;
+    $counters = file_exists(IDS_FILE) ? json_decode((string)file_get_contents(IDS_FILE), true) : [];
+    if (!is_array($counters)) {
+        throw new DataFileException('ids.json dosyasındaki JSON bozuk.');
+    }
+    $id = max($max, (int)($counters[$type] ?? 0)) + 1;
+    $counters[$type] = $id;
+    $json = json_encode($counters, JSON_PRETTY_PRINT);
+    if (file_put_contents(IDS_FILE, $json, LOCK_EX) === false) {
+        throw new DataFileException('ids.json dosyasına yazılamadı.');
+    }
+    return $id;
+}
+
+// ---------- Kullanıcılar ----------
+/** data/users.json içinden kullanıcı adına göre kayıt (parola hash'li). */
+function find_user(string $username): ?array
+{
+    foreach (read_json(USERS_FILE) as $u) {
+        if (isset($u['username'], $u['password_hash']) && hash_equals((string)$u['username'], $username)) {
+            return $u;
+        }
+    }
+    return null;
 }
 
 // ---------- Ürünler ----------
@@ -302,7 +360,6 @@ function category_icon(string $category): string
         'tablet'   => '<rect x="10" y="10" width="60" height="60" rx="6"/><circle cx="40" cy="63" r="2"/>',
         'saat'     => '<rect x="26" y="4" width="28" height="14" rx="3"/><rect x="26" y="62" width="28" height="14" rx="3"/><circle cx="40" cy="40" r="22"/><polyline points="40,28 40,40 48,46"/>',
         'kulaklik' => '<path d="M16 48v-8a24 24 0 0 1 48 0v8"/><rect x="10" y="46" width="12" height="20" rx="4"/><rect x="58" y="46" width="12" height="20" rx="4"/>',
-        'tv'       => '<rect x="6" y="12" width="68" height="44" rx="4"/><line x1="28" y1="68" x2="52" y2="68"/><line x1="40" y1="56" x2="40" y2="68"/>',
     ];
     $inner = $paths[$category] ?? '<rect x="14" y="14" width="52" height="52" rx="8"/>';
     return '<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $inner . '</svg>';
@@ -316,7 +373,6 @@ function ambient_for(string $category): string
         'tablet'   => 'teal',
         'saat'     => 'sunset',
         'kulaklik' => 'violet',
-        'tv'       => 'indigo',
     ][$category] ?? 'silver';
 }
 

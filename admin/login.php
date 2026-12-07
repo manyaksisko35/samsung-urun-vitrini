@@ -18,9 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $attempts = $_SESSION['login_attempts'] ?? ['count' => 0, 'until' => 0];
     if ($attempts['until'] > time()) {
         $error = 'Çok fazla hatalı deneme. ' . ($attempts['until'] - time()) . ' saniye sonra tekrar deneyin.';
-    } elseif (hash_equals(ADMIN_USER, $username) && password_verify($password, ADMIN_PASS_HASH)) {
+    } elseif ($username === '' || $password === '') {
+        $error = 'Kullanıcı adı ve şifre boş bırakılamaz.';
+    } elseif (($user = find_user($username)) && password_verify($password, $user['password_hash'])) {
         session_regenerate_id(true);
         $_SESSION['admin'] = true;
+        $_SESSION['user_id'] = (int)($user['id'] ?? 0);
         unset($_SESSION['login_attempts']);
         flash('Hoş geldiniz!');
         redirect('index.php');

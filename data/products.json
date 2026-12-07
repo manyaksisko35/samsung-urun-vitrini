@@ -1,43 +1,5 @@
 [
     {
-        "id": 11,
-        "name": "Neo QLED 8K QN900D 75\"",
-        "category": "tv",
-        "price": 249999,
-        "short_description": "8K çözünürlük ve yapay zekâ destekli görüntü işleme.",
-        "description": "NQ8 AI Gen3 işlemci ile her içeriği 8K kalitesine yükseltir.",
-        "image": "",
-        "specs": {
-            "Ekran boyutu": "75 inç",
-            "Çözünürlük": "7680 x 4320 (8K)",
-            "Panel": "Neo QLED, Mini LED",
-            "Yenileme hızı": "120 Hz",
-            "HDR": "HDR10+",
-            "İşletim sistemi": "Tizen"
-        },
-        "created_at": "2026-11-11T00:00:00+00:00",
-        "updated_at": "2026-11-11T00:00:00+00:00"
-    },
-    {
-        "id": 12,
-        "name": "Crystal UHD DU7000 55\"",
-        "category": "tv",
-        "price": 24999,
-        "short_description": "4K görüntü kalitesi, uygun fiyat.",
-        "description": "Akıllı TV özellikleri ve Crystal Processor 4K.",
-        "image": "",
-        "specs": {
-            "Ekran boyutu": "55 inç",
-            "Çözünürlük": "3840 x 2160 (4K)",
-            "Panel": "LED",
-            "Yenileme hızı": "60 Hz",
-            "HDR": "HDR10+",
-            "İşletim sistemi": "Tizen"
-        },
-        "created_at": "2026-11-12T00:00:00+00:00",
-        "updated_at": "2026-11-12T00:00:00+00:00"
-    },
-    {
         "id": 13,
         "name": "Galaxy S26 Ultra",
         "category": "telefon",

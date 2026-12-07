@@ -9,6 +9,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)($_POST['id'] ?? 0);
     $action = (string)($_POST['action'] ?? '');
     $comments = get_comments();
+    $back = 'comments.php?status=' . urlencode((string)($_GET['status'] ?? 'pending'));
+
+    // Kayıt yoksa veya işlem tanınmıyorsa hiçbir şeyi değiştirme.
+    $exists = (bool)array_filter($comments, fn($c) => (int)$c['id'] === $id);
+    if (!$exists) {
+        flash('Yorum bulunamadı; hiçbir değişiklik yapılmadı.', 'error');
+        redirect($back);
+    }
+    if (!in_array($action, ['delete', 'approve', 'unpublish'], true)) {
+        flash('Geçersiz işlem.', 'error');
+        redirect($back);
+    }
 
     if ($action === 'delete') {
         $comments = array_filter($comments, fn($c) => (int)$c['id'] !== $id);
@@ -23,9 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         unset($c);
         $msg = $status === 'approved' ? 'Yorum onaylandı.' : 'Yorum yayından kaldırıldı.';
     }
-    save_comments($comments);
-    flash($msg);
-    redirect('comments.php?status=' . urlencode((string)($_GET['status'] ?? 'pending')));
+    if (save_comments($comments)) {
+        flash($msg);
+    } else {
+        flash('Değişiklik kaydedilemedi. data/ klasörünün yazma iznini kontrol edin.', 'error');
+    }
+    redirect($back);
 }
 
 $statusFilter = in_array($_GET['status'] ?? '', ['pending', 'approved', 'all'], true) ? $_GET['status'] : 'pending';

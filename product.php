@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$isBot) {
             $comments = get_comments();
             $comments[] = [
-                'id'         => next_id($comments),
+                'id'         => next_id('comments', $comments),
                 'product_id' => $product['id'],
                 'name'       => $old['name'],
                 'rating'     => $rating,
@@ -55,7 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'status'     => COMMENTS_REQUIRE_APPROVAL ? 'pending' : 'approved',
                 'created_at' => date('c'),
             ];
-            save_comments($comments);
+            if (!save_comments($comments)) {
+                flash('Yorum kaydedilemedi. data/ klasörünün yazma iznini kontrol edin.', 'error');
+                redirect('product.php?id=' . $product['id'] . '#yorumlar');
+            }
             $_SESSION['last_comment_at'] = time();
         }
         flash(COMMENTS_REQUIRE_APPROVAL

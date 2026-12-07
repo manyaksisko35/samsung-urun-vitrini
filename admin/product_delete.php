@@ -25,7 +25,10 @@ if (!$target) {
     redirect('index.php');
 }
 
-save_products($remaining);
+if (!save_products($remaining)) {
+    flash('Ürün silinemedi. data/ klasörünün yazma iznini kontrol edin.', 'error');
+    redirect('index.php');
+}
 
 // Ürüne ait yorumları ve yüklenmiş görseli de sil
 save_comments(array_filter(get_comments(), fn($c) => (int)$c['product_id'] !== $id));

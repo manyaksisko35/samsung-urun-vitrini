@@ -88,6 +88,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'updated_at'        => $now,
         ];
 
+        if ($isEdit && !array_filter($products, fn($p) => (int)$p['id'] === $id)) {
+            flash('Ürün bulunamadı; hiçbir değişiklik yapılmadı.', 'error');
+            redirect('index.php');
+        }
         if ($isEdit) {
             foreach ($products as &$p) {
                 if ((int)$p['id'] === $id) {
@@ -101,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 @unlink(UPLOAD_DIR . '/' . basename($oldImage));
             }
         } else {
-            $id = next_id($products);
+            $id = next_id('products', $products);
             $products[] = ['id' => $id] + $data + ['created_at' => $now];
         }
 

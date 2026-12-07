@@ -52,7 +52,7 @@ require __DIR__ . '/../includes/header.php';
             </thead>
             <tbody>
             <?php if (!$list): ?>
-                <tr><td colspan="7" class="muted">Ürün bulunamadı.</td></tr>
+                <tr><td colspan="7" class="muted"><?= $products ? 'Uygun ürün bulunamadı.' : 'Henüz ürün eklenmedi. "+ Yeni ürün" ile ekleyebilirsiniz.' ?></td></tr>
             <?php endif; ?>
             <?php foreach ($list as $p): ?>
                 <tr>
