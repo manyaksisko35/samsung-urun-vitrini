@@ -1,23 +1,5 @@
 [
     {
-        "id": 4,
-        "product_id": 7,
-        "name": "Zeynep A.",
-        "rating": 4,
-        "text": "Uyku takibi çok detaylı, kayışı rahat.",
-        "status": "approved",
-        "created_at": "2026-11-18T00:00:00+00:00"
-    },
-    {
-        "id": 5,
-        "product_id": 9,
-        "name": "Burak D.",
-        "rating": 5,
-        "text": "Gürültü engelleme metroda bile işe yarıyor.",
-        "status": "approved",
-        "created_at": "2026-11-19T00:00:00+00:00"
-    },
-    {
         "id": 6,
         "product_id": 12,
         "name": "Elif S.",
