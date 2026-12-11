@@ -22,6 +22,12 @@ $form = [
 ];
 $errors = [];
 
+// Gönderilen veri PHP'nin post_max_size sınırını aşarsa $_POST tamamen boş gelir.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$_POST && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    flash('Gönderilen dosya çok büyük. Görsel en fazla 2 MB olabilir.', 'error');
+    redirect('product_form.php' . ($id ? '?id=' . $id : ''));
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     foreach ($form as $k => $_) {
@@ -49,8 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $uploadedPath = null;
     $file = $_FILES['image_file'] ?? null;
     if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
-        if ($file['error'] !== UPLOAD_ERR_OK) {
-            $errors['image_file'] = 'Dosya yüklenemedi (hata kodu ' . (int)$file['error'] . ').';
+        if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+            $errors['image_file'] = 'Görsel dosyası en fazla 2 MB olabilir. Daha küçük bir dosya seçin.';
+        } elseif ($file['error'] === UPLOAD_ERR_PARTIAL) {
+            $errors['image_file'] = 'Görsel yarım yüklendi. Lütfen tekrar deneyin.';
+        } elseif ($file['error'] !== UPLOAD_ERR_OK) {
+            $errors['image_file'] = 'Görsel yüklenemedi (sunucu hata kodu ' . (int)$file['error'] . '). Tekrar deneyin.';
         } elseif ($file['size'] > MAX_UPLOAD_BYTES) {
             $errors['image_file'] = 'Dosya en fazla 2 MB olabilir.';
         } else {
