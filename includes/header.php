@@ -10,16 +10,19 @@ $flash = flash();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#030303">
+    <meta name="theme-color" content="#161618">
     <title><?= e(($pageTitle ?? '') !== '' ? $pageTitle . ' | ' . SITE_NAME : SITE_NAME) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
 </head>
 <body>
+<!-- Liquid glass zemini: camın kırdığı, yavaşça kayan gümüş ışık -->
+<div class="liquid-bg" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
-    <div class="header-inner">
+    <div class="header-inner glass">
         <a href="<?= $base ?>index.php" class="logo">SAMSUNG</a>
 
         <nav class="main-nav" id="main-nav" aria-label="Ana menü">
@@ -47,7 +50,6 @@ $flash = flash();
             </button>
         </div>
     </div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 </header>
 <main class="container">
 <?php if ($flash): ?>

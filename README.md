@@ -97,6 +97,10 @@ samsung-urun-vitrini/
     └── js/app.js        Favoriler ve son filtre (localStorage)
 ```
 
+## Tasarım
+
+Arayüz "liquid glass" tasarım dilini kullanır (kişisel portfolyomdaki tasarımla aynı): yavaşça kayan gümüş ışık zemini üzerinde yarı saydam, bulanık cam yüzeyler ve kenar ışığı, yüzen kapsül menü, cilalı gümüş butonlar, fırçalanmış gümüş vurgu yazıları; Space Grotesk ve JetBrains Mono fontları. Tüm stiller `assets/css/style.css` içindedir; mobilde performans için kartlar koyu cama döner ve "hareketi azalt" ayarında animasyonlar kapanır.
+
 ## Özellikler
 
 **Ziyaretçi**

@@ -197,9 +197,22 @@
         titles.forEach(function (t) { io.observe(t); });
     }
 
+    // Cam kartlar imlecin altında aydınlanır (CSS .card::after --mx / --my okur).
+    function initSpotlight() {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        document.addEventListener('pointermove', function (ev) {
+            var card = ev.target.closest && ev.target.closest('.card');
+            if (!card) return;
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+        }, { passive: true });
+    }
+
     initMenu();
     initScrollProgress();
     initReveal();
+    initSpotlight();
 
     // Geri tuşuyla dönüldüğünde (bfcache) devre dışı kalan alanları aç, favorileri tazele.
     window.addEventListener('pageshow', function () {
